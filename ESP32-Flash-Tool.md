@@ -6,37 +6,27 @@ A streamlined Docker-based solution for configuring and flashing ESP32 modules a
 
 - :whale: **Docker-based**: Completely containerized with ESP-IDF toolchain
 - :rocket: **Simple CLI**: Single command to configure and flash ESP32 modules
-- :gear: **Flexible Configuration**: Command-line options or YAML configuration files
-- :electric_plug: **Auto-detection**: Automatic serial port detection
+- :gear: **Flexible Configuration**: Command-line options
 - :bar_chart: **Rich Output**: Terminal output with progress indicators
-- :heavy_check_mark: **Pre-configured**: Ready-to-use templates for common use cases
 
 ## Quick Start
 
 ### 1. Build the Docker Image
 
 ```bash
-./flash_csi_docker.sh build
+./flash_csi_docker.sh <port> <target> <rx|tx>
 ```
 
 ### 2. Flash a CSI Receiver
 
 ```bash
-# Auto-detect serial port and use defaults
-./flash_csi_docker.sh receiver
-
-# Specify port and channel
-./flash_csi_docker.sh receiver --port /dev/ttyUSB0 --channel 11
+./flash_csi_docker.sh /dev/ttyACM0 exp32c3 rx
 ```
 
 ### 3. Flash a CSI Sender
 
 ```bash
-# Auto-detect serial port and use defaults  
-./flash_csi_docker.sh sender
-
-# Specify port, channel, and WiFi credentials
-./flash_csi_docker.sh sender --port /dev/ttyUSB1 --channel 11 --ssid "MyWiFi" --password "MyPassword"
+./flash_csi_docker.sh /dev/ttyACM1 esp32c3 tx
 ```
 
 ## Installation
@@ -55,120 +45,10 @@ git clone <repository-url>
 cd CSIModule
 ```
 
-2. Build the Docker image:
-```bash
-./flash_csi_docker.sh build
-```
-
 3. Verify installation:
 ```bash
-./flash_csi_docker.sh list-ports
+./flash_csi_docker.sh
 ```
-
-## Usage
-
-### Basic Commands
-
-```bash
-# Build Docker image
-./flash_csi_docker.sh build
-
-# List available serial ports
-./flash_csi_docker.sh list-ports
-
-# Interactive shell for advanced usage
-./flash_csi_docker.sh shell
-
-# Clean up Docker containers and images
-./flash_csi_docker.sh clean
-```
-
-### Flashing ESP32 as CSI Receiver
-
-```bash
-# Basic receiver with auto-detection
-./flash_csi_docker.sh receiver
-
-# Receiver with specific configuration
-./flash_csi_docker.sh receiver \
-  --port /dev/ttyUSB0 \
-  --channel 6 \
-  --target esp32c6 \
-  --baudrate 921600
-
-# Skip monitor after flashing
-./flash_csi_docker.sh receiver --no-monitor
-```
-
-### Flashing ESP32 as CSI Sender
-
-```bash
-# Basic sender with auto-detection
-./flash_csi_docker.sh sender
-
-# Sender with specific configuration
-./flash_csi_docker.sh sender \
-  --port /dev/ttyUSB1 \
-  --channel 6 \
-  --frequency 50 \
-  --ssid "MyCSI_AP" \
-  --password "MyPassword"
-
-# High frequency sender
-./flash_csi_docker.sh sender --frequency 100
-```
-
-### Using Configuration Files
-
-1. Generate a configuration template:
-```bash
-./flash_csi_docker.sh generate-config receiver_config.yaml --mode receiver
-./flash_csi_docker.sh generate-config sender_config.yaml --mode sender
-```
-
-2. Edit the configuration file:
-```yaml
-target: esp32c6
-channel: 11
-bandwidth: HT20
-csi_enabled: true
-uart_baudrate: 921600
-buffer_num: 256
-ampdu_tx_enabled: false
-```
-
-3. Use the configuration file:
-```bash
-./flash_csi_docker.sh receiver --config-file receiver_config.yaml
-```
-
-## Configuration Options
-
-### Common Options
-
-| Option | Description | Default |
-|--------|-------------|---------|
-| `--port` | Serial port (e.g., /dev/ttyUSB0) | Auto-detect |
-| `--channel` | WiFi channel (1-14) | 6 |
-| `--target` | ESP32 target chip | esp32c6 |
-| `--baudrate` | UART baudrate | 921600 |
-| `--no-monitor` | Skip monitor after flashing | false |
-| `--config-file` | YAML configuration file | - |
-
-### Receiver-Specific Options
-
-| Option | Description | Default |
-|--------|-------------|---------|
-| `--buffer-num` | WiFi RX buffer number | 128 |
-
-### Sender-Specific Options
-
-| Option | Description | Default |
-|--------|-------------|---------|
-| `--frequency` | Send frequency in Hz | 20 |
-| `--ssid` | WiFi SSID | MyCSI_AP |
-| `--password` | WiFi password | MyCSI_Password |
-
 ### Supported ESP32 Targets
 
 - `esp32` - Original ESP32
@@ -176,50 +56,6 @@ ampdu_tx_enabled: false
 - `esp32c6` - ESP32-C6 (default)
 - `esp32c5` - ESP32-C5
 
-## Advanced Usage
-
-### Interactive Shell
-
-For advanced debugging and development:
-
-```bash
-./flash_csi_docker.sh shell
-```
-
-Inside the container, you can:
-- Access the Python CLI directly: `python /workspace/docker/csi_flash_tool.py --help`
-- Examine project files: `ls /workspace/esp/`
-- Run ESP-IDF commands manually: `idf.py --help`
-
-### Manual Docker Commands
-
-If you prefer using Docker directly:
-
-```bash
-# Build image
-docker build -t esp32-csi-flash .
-
-# Run receiver flashing
-docker run -it --rm --privileged \
-  -v /dev:/dev \
-  esp32-csi-flash receiver --port /dev/ttyUSB0
-
-# Run with volume mounts for configs
-docker run -it --rm --privileged \
-  -v /dev:/dev \
-  -v $(pwd)/configs:/workspace/configs \
-  esp32-csi-flash receiver --config-file /workspace/configs/my_config.yaml
-```
-
-### Configuration Templates
-
-The tool includes predefined configurations in `docker/config_templates.yaml`:
-
-- `basic_pair` - Basic CSI receiver/sender pair
-- `high_frequency` - High-frequency CSI pair
-- `multi_channel` - Multi-channel setup
-- `esp32_basic` - Original ESP32 configurations
-- `esp32s3_basic` - ESP32-S3 configurations
 
 ## Troubleshooting
 
@@ -303,12 +139,7 @@ CSIModule/
 ```
 
 ### Extending the Tool
-
-To add new features:
-
-1. **New ESP32 targets**: Update `DEFAULT_CONFIGS` in `csi_flash_tool.py`
-2. **New configuration options**: Add CLI options and update configuration generation
-3. **New build targets**: Modify the `build_and_flash` method
+TODO
 
 ### Contributing
 
