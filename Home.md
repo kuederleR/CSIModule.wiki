@@ -12,6 +12,7 @@ Welcome to the CSIModule wiki. Here you will find details on software installati
 - Git
 - Python 3.10+
 - Bash terminal (Linux, Mac, WSL)
+- Docker & [Docker Compose](https://docs.docker.com/compose/)
 
 ### Step 1: Clone the Repository
 ```bash
