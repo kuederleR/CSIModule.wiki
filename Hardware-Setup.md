@@ -1,5 +1,15 @@
 ## ESP32 TX and RX Modules
 The same steps can be followed for both the ESP32 RX and TX modules.
+### Hardware Requirements
+- 2 x [SEEED Studio XIAO Esp32-C3 Module](https://www.digikey.com/en/products/detail/seeed-technology-co-ltd/113991054/16652880)
+- 2 x [Taoglas Omnidirectional Panel Antenna](https://www.digikey.com/en/products/detail/taoglas-limited/FXP70-07-0053A/2332701)
+- 2 x 3D Printed components from the [RX/TX STEP File](https://github.com/kuederleR/CSIModule/blob/main/CSIModule-RX_TX.step)
+  - Antenna Plate
+  - Case
+  - Lid
+- 8 x M2x6 Machine Screws **OR** Glue (Hot, Super, etc.)
+
+
 |Front View|Rear View|
 |---|---|
 |<img width="400" src="https://github.com/user-attachments/assets/acbc4d97-0a1e-4f78-920e-13893324908c" />|<img width="400" src="https://github.com/user-attachments/assets/027bf0f6-68de-4cc9-9478-ed57584c7f6f" />|
