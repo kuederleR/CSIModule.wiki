@@ -5,8 +5,7 @@ Welcome to the CSIModule wiki. Here you will find details on software installati
 - [Raspberry Pi 5](https://www.digikey.com/en/products/detail/raspberry-pi/SC1431/21658261)
 - 2 x [XIAO ESP32-C3 Module](https://www.digikey.com/en/products/detail/seeed-technology-co-ltd/113991054/16652880)
 - 2 x [Patch Antenna](https://www.digikey.com/en/products/detail/taoglas-limited/FXP70-07-0053A/2332701)
-- Provided Enclosures
-  - TODO: Add STEP files for 3D printing. 
+- [Provided Enclosures](https://github.com/kuederleR/CSIModule/blob/main/CSIModule-RX_TX.step)
 
 ### Software Requirements
 - Git
@@ -35,7 +34,7 @@ cd CSIModule
 Refer to the [Raspberry Pi Configuration Page](https://github.com/kuederleR/CSIModule/wiki/Raspberry-Pi-Configuration) to setup the raspberry Pi.
 
 ### Step 4: Assemble Hardware
-TODO: Create hardware Wiki. 
+Refer to the [Hardware Setup Page](https://github.com/kuederleR/CSIModule/wiki/Hardware-Setup)
 
 ### Step 5: Collect CSI Data
 Connect to the Raspberry Pi's WiFi network, and access the web portal:
