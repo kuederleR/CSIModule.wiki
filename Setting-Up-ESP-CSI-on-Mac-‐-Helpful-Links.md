@@ -1,0 +1,4 @@
+- [ESP-IDF Install](https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/get-started/linux-macos-setup.html)
+- [ESP-IDF Source](https://github.com/espressif/esp-idf.git)
+- [Espressif ESP-CSI](https://github.com/espressif/esp-csi)
+- [This Repo](https://github.com/kuederleR/CSIModule)
