@@ -2,3 +2,4 @@
 - [ESP-IDF Source](https://github.com/espressif/esp-idf.git)
 - [Espressif ESP-CSI](https://github.com/espressif/esp-csi)
 - [This Repo](https://github.com/kuederleR/CSIModule)
+- [csi_py](https://github.com/kuederleR/csi_py)
