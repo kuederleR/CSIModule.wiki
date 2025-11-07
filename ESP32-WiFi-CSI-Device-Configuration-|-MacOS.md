@@ -50,7 +50,7 @@ idf.py set-target esp32c3 # or esp32c6
 
 1. Build from source code
 ```bash
-idf.by build
+idf.py build
 ```
 
 1. Flash the device: make sure you only have one device attached, or you need to specify a port with `-p`.
